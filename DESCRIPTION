@@ -1,0 +1,22 @@
+Package: Clustrr
+Title: Clustering Tools for Transcriptomic Data
+Version: 0.0.0.9000
+Authors@R: person("Michelangelo", "Rosa", email = "10607182@polimi.it", role = c("aut", "cre"))
+Description: Tools for clustering expression datasets using biologically meaningful distance metrics and visualizations.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
+biocViews: Clustering, Transcriptomics, GeneExpression
+Depends: R (>= 4.3)
+Imports:
+    stats,
+    graphics,
+    BiocGenerics,
+    SummarizedExperiment
+    Biobase,
+    readr
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
