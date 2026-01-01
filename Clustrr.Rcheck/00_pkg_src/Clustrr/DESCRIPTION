@@ -1,0 +1,34 @@
+Package: Clustrr
+Title: Systematic Analysis and Clustering of Gene Expression Data
+Version: 0.99.0
+Authors@R: 
+    person("Michelangelo", "Rosa", 
+           email = "michelangelo.rosa@mail.polimi.it", 
+           role = c("aut", "cre"))
+Author: Michelangelo Rosa [aut, cre]
+Maintainer: Michelangelo Rosa <michelangelo.rosa@mail.polimi.it>
+Description: A pipeline for end-to-end analysis of 
+    transcriptomic data within the SummarizedExperiment framework. 
+    Clustrr handles the transition from raw expression counts to 
+    biological insights by providing a sequential workflow: 1) Automated 
+    data retrieval from Gemma and curation of metadata; 2) Multi-method 
+    normalization (CPM, TMM, Quantile); 3) Exploratory filtering and 
+    PCA-based outlier detection; 4) Gene-level clustering using density-based 
+    (DBSCAN), partitioning (K-means) or agglomerative (Hierarchical) 
+    algorithms; and 5) Functional interpretation via Over-Representation Analysis (ORA) 
+    for clusters and Gene Set Enrichment Analysis (GSEA) for ranked differential expression.
+License: GPL-3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: R (>= 4.3.0), SummarizedExperiment
+Imports: Biobase, S4Vectors, methods, stats, utils, readr, readxl,
+        edgeR, limma, DESeq2, ggplot2, pheatmap, rlang, dbscan,
+        msigdbr, ggrepel, gemma.R, fgsea
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown, mockery, BiocStyle
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+biocViews: GeneExpression, Transcriptomics, Clustering, Normalization,
+        RNASeq, Sequencing, Preprocessing
+NeedsCompilation: no
+Packaged: 2026-01-01 21:44:58 UTC; m

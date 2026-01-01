@@ -1,0 +1,216 @@
+---
+title: "Clustrr: Automated Pipeline for Transcriptomic Analysis of Septic Shock"
+output: BiocStyle::html_document
+vignette: |
+  %\VignetteIndexEntry{Clustrr: Automated Pipeline for Transcriptomic Analysis of Septic Shock}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+  %\VignettePackage{Clustrr}
+author:
+- name: Michelangelo Rosa
+  affiliation: Politecnico di Milano
+  email: michelangelo.rosa@mail.polimi.it
+date: "`r Sys.Date()`"
+package: Clustrr
+abstract: |
+  This vignette demonstrates Clustrr's pipeline for transcriptomic analysis,
+  implementing a complete pipeline: data retrieval, normalization, 
+  exploratory analysis, clustering, visualization and functional enrichment.
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 5,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+# Introduction
+
+**Clustrr** provides a standardized, end-to-end pipeline for transcriptomic analysis within the Bioconductor ecosystem. The package implements a workflow that goes from raw data acquisition to biological interpretation, leveraging data integrity provided by the `SummarizedExperiment` framework.
+
+This vignette demonstrates the complete pipeline using **GSE4607**, a study of the genomic response to **septic shock**. The expected outcome is identification of immune activation signatures characteristic of this pathological state.
+
+## Package Loading
+
+```{r library-loading}
+library(Clustrr)
+library(SummarizedExperiment)
+library(magrittr)  # For pipe
+library(ggplot2)   # For plot customisation
+```
+
+# Automated Analysis Pipeline
+
+The core of Clustrr is encapsulated in a single, reproducible pipeline that performs:
+
+1.  **Data Retrieval**: Automated download (from Gemma.R curated library) or manual loading from csv, excel or Summarised Experiment. Then structuring of expression data is performed.
+2.  **Normalisation**: Customisable normalisation step, recommended to run even without normalising data as it performs sanity checks and data cleaning
+3.  **Clustering**: Identification of co-expressed gene modules trough hierarchical clustering, desnity based clustering or hierarchical.
+4.  **Enrichment Analysis**: Translate gene clusters or ranked lists into interpretable biological pathways (GO, KEGG, Hallmark) using species-specific metadata (from file or downloadable).
+
+```{r pipeline-execution}
+# Set seed for reproducibility of the k-means clustering results
+set.seed(4607)
+
+# Execute the pipeline
+se_pipeline <- loadExpressionData(geo_accession = "GSE4607") %>%
+   # Retrieves septic shock study GSE4607 from Gemma
+   
+   normaliseData(method = "None", log = FALSE) %>%  
+   # Perform data cleaning and sanity checks without additional normalisation 
+   
+   runClustering(
+     method = "kmeans",  # Use k-means
+     n_clusters = 2      # Target the identification of 2 distinct clusters
+    ) %>%
+   
+   runClusterEnrichment(gene_sets = fetchGeneSets("human", "H"))
+   # Perform Enrichment using MSigDB Hallmark gene sets for biological interpretation
+
+# Display the number of genes assigned to each identified cluster
+table(rowData(se_pipeline)$Cluster)
+```
+
+## Metadata Standardisation
+
+Real-world metadata may require minimal cleaning for visualization:
+
+```{r metadata-standardization}
+# Simplify condition names for visualization
+se_pipeline$Condition <- se_pipeline$Condition %>%
+  gsub("reference substance role", "Ref", .) %>%
+  gsub("steroid", "Steroid", .) %>%
+  gsub("_Abnormal inflammatory response", "_Inflam", .)
+
+# Display the top entries of the updated condition table
+table(se_pipeline$Condition) %>% head()
+```
+
+# Exploratory Analysis & Visualisation
+
+## Principal Component Analysis
+
+PCA shows the global transcriptional structure and sample relationships:
+
+```{r pca-visualization}
+# Generate a PCA plot to visualize global differences between samples
+plotClustrrPCA(se_pipeline, color_by = "Condition") +
+  ggtitle("PCA: Septic Shock Transcriptional Landscape") +
+  theme_minimal(base_size = 12)
+```
+
+## Gene Module Identification
+
+Heatmap visualisation of the top variable genes across the identified clusters:
+
+```{r cluster-heatmap}
+# Visualize the top variable genes using an heatmap
+plotClusterHeatmap(
+  se_pipeline,
+  # Subset to the 35 most variable genes
+  n_genes = 35,
+  show_rownames = FALSE
+)
+```
+
+# Functional Interpretation
+
+## Cluster Enrichment Analysis
+
+Hallmark pathway enrichment to understand the biological processes driving each cluster:
+
+```{r enrichment-analysis}
+# Visualise the biological pathways enriched within the  cluster
+plotEnrichment(se_pipeline, n_top = 5) +
+  ggtitle("Hallmark Pathway Enrichment in Gene Clusters") +
+  theme_bw(base_size = 12)
+```
+
+The enrichment plot shows signatures like Interferon Gamma Response and MYC Targets, which are biologically meaningful to the septic shock study.
+
+## Differential Expression Analysis
+
+Volcano plot identifies significantly dysregulated genes between conditions:
+
+```{r differential-expression}
+# Classify samples into two broad categories based on condition labels
+se_pipeline$Septic_Status <- ifelse(
+  grepl("septic shock", se_pipeline$Condition, ignore.case = TRUE), 
+  "Septic", 
+  "Non-Septic"
+)
+
+# Generate a volcano plot
+plotVolcano(
+  se_pipeline,
+  group_col = "Septic_Status",  # Use the newly created status column for grouping
+  group1 = "Septic",            # Compare Septic patients
+  group2 = "Non-Septic",        # Against Non-Septic controls
+  p_threshold = 0.01,           # Cutoff (p < 0.01)
+  fc_threshold = 1.0,           # Set a fold change cutoff of 2 (log2 scale)
+  n_label = 10                  # Label the top 10 genes
+) +
+  ggtitle("Differential Expression: Septic vs Non-Septic (Global)") +
+  theme_minimal(base_size = 12)
+```
+
+# GSEA
+
+GSEA depends on a ranking metric. In this analysis log2​ Fold Change is calculated between the "Septic" and "Non-Septic" groups. The user is free to use other implementations that may incorporate t-statistics or Wald statistics to account for variance across the dataset.
+
+```{r GSEA}
+# Metrics are derived directly from the SummarizedExperiment assays.
+message("Calculating ranking metrics for GSEA...")
+
+# Identification of group indices via colData
+idx_septic     <- se_pipeline$Septic_Status == "Septic"
+idx_non_septic <- se_pipeline$Septic_Status == "Non-Septic"
+
+# Extraction of normalized assay data (log-transformed)
+mat <- assay(se_pipeline, "norm_counts")
+
+# Computation of log2FC as the difference in group means.
+# The resulting vector is stored in rowData to maintain object integrity.
+rowData(se_pipeline)$logFC <- rowMeans(mat[, idx_septic], na.rm = TRUE) - 
+                              rowMeans(mat[, idx_non_septic], na.rm = TRUE)
+
+# Normalized Enrichment Scores (NES).
+se_pipeline <- runGSEA(
+  se_pipeline, 
+  gene_sets = fetchGeneSets("human", "H"), 
+  rank_by   = "logFC", 
+  minSize   = 15,    
+  maxSize   = 500    
+)
+
+# Extraction of results from the metadata slot
+gsea_res <- metadata(se_pipeline)$gsea_results
+head(gsea_res[order(gsea_res$padj), c("pathway", "NES", "pval", "padj")])
+```
+
+The "Random Walk" plot provides visual representation of the **Enrichment Score (ES)** accumulation across the ranked gene list. For pathways downregulated in the Septic group, the enrichment score remains low or negative across the top of the list and reaches its maximum deviation (peak) at the trailing edge (right side) of the ranked distribution.
+
+```{r gsea-plot}
+# The pathway with the lowest adjusted p-value is selected for plotting.
+top_pathway <- gsea_res$pathway[which.min(gsea_res$padj)]
+
+plotGSEA(
+  se_pipeline, 
+  pathway_name = top_pathway, 
+  gene_sets    = fetchGeneSets("human", "H"), 
+  rank_by      = "logFC"
+)
+```
+
+# Conclusion
+
+This vignette demonstrates Clustrr's capacity to execute a transcriptomic pipeline with minimal user intervention. The automated workflow identified the expected immune activation signatures in septic shock, including interferon response and inflammatory pathways, while maintaining reproducibility and data traceability throughout the analysis.
+
+```{r session}
+sessionInfo()
+```

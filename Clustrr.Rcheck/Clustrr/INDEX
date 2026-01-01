@@ -1,0 +1,19 @@
+detectOutlierSamples    Detect Outlier Samples (PCA-based)
+fetchGeneSets           Fetch Gene Sets from MSigDB
+loadExpressionData      Loads Gene Expression Data from Files, Gemma or
+                        Existing R Objects
+normaliseData           Normalise Gene Expression Data
+plotClusterHeatmap      Plot Clustered Heatmap
+plotClustrrPCA          Plot PCA Results
+plotDataDistribution    Plot Data Distribution (QC)
+plotEnrichment          Plot Enrichment Dot Plot
+plotExploratoryHeatmap
+                        Plot Exploratory Heatmap
+plotGSEA                Plot GSEA Running Score
+plotGeneDendrogram      Plot Gene Dendrogram
+plotVolcano             Plot Volcano Plot with Labels
+readGMT                 Read GMT File (Legacy Support)
+runClusterEnrichment    Run Cluster Enrichment Analysis (ORA)
+runClustering           Run Gene Clustering
+runGSEA                 Run Gene Set Enrichment Analysis (GSEA)
+runPCA                  Run Principal Component Analysis (PCA)

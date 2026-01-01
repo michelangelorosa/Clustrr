@@ -1,0 +1,17 @@
+detectOutlierSamples	detectOutlierSamples
+fetchGeneSets	fetchGeneSets
+loadExpressionData	loadExpressionData
+normaliseData	normaliseData
+plotClusterHeatmap	plotClusterHeatmap
+plotClustrrPCA	plotClustrrPCA
+plotDataDistribution	plotDataDistribution
+plotEnrichment	plotEnrichment
+plotExploratoryHeatmap	plotExploratoryHeatmap
+plotGeneDendrogram	plotGeneDendrogram
+plotGSEA	plotGSEA
+plotVolcano	plotVolcano
+readGMT	readGMT
+runClusterEnrichment	runClusterEnrichment
+runClustering	runClustering
+runGSEA	runGSEA
+runPCA	runPCA

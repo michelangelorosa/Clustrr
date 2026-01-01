@@ -1,0 +1,7 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.DS_Store$
+^.*\.DS_Store$
+^\.gitignore$
+^doc$
+^Meta$

@@ -1,0 +1,164 @@
+
+R version 4.5.2 (2025-10-31) -- "[Not] Part in a Rumble"
+Copyright (C) 2025 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin24.4.0
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> library(testthat)
+> library(Clustrr)
+Loading required package: SummarizedExperiment
+Loading required package: MatrixGenerics
+Loading required package: matrixStats
+
+Attaching package: 'MatrixGenerics'
+
+The following objects are masked from 'package:matrixStats':
+
+    colAlls, colAnyNAs, colAnys, colAvgsPerRowSet, colCollapse,
+    colCounts, colCummaxs, colCummins, colCumprods, colCumsums,
+    colDiffs, colIQRDiffs, colIQRs, colLogSumExps, colMadDiffs,
+    colMads, colMaxs, colMeans2, colMedians, colMins, colOrderStats,
+    colProds, colQuantiles, colRanges, colRanks, colSdDiffs, colSds,
+    colSums2, colTabulates, colVarDiffs, colVars, colWeightedMads,
+    colWeightedMeans, colWeightedMedians, colWeightedSds,
+    colWeightedVars, rowAlls, rowAnyNAs, rowAnys, rowAvgsPerColSet,
+    rowCollapse, rowCounts, rowCummaxs, rowCummins, rowCumprods,
+    rowCumsums, rowDiffs, rowIQRDiffs, rowIQRs, rowLogSumExps,
+    rowMadDiffs, rowMads, rowMaxs, rowMeans2, rowMedians, rowMins,
+    rowOrderStats, rowProds, rowQuantiles, rowRanges, rowRanks,
+    rowSdDiffs, rowSds, rowSums2, rowTabulates, rowVarDiffs, rowVars,
+    rowWeightedMads, rowWeightedMeans, rowWeightedMedians,
+    rowWeightedSds, rowWeightedVars
+
+Loading required package: GenomicRanges
+Loading required package: stats4
+Loading required package: BiocGenerics
+Loading required package: generics
+
+Attaching package: 'generics'
+
+The following objects are masked from 'package:base':
+
+    as.difftime, as.factor, as.ordered, intersect, is.element, setdiff,
+    setequal, union
+
+
+Attaching package: 'BiocGenerics'
+
+The following objects are masked from 'package:stats':
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from 'package:base':
+
+    Filter, Find, Map, Position, Reduce, anyDuplicated, aperm, append,
+    as.data.frame, basename, cbind, colnames, dirname, do.call,
+    duplicated, eval, evalq, get, grep, grepl, is.unsorted, lapply,
+    mapply, match, mget, order, paste, pmax, pmax.int, pmin, pmin.int,
+    rank, rbind, rownames, sapply, saveRDS, table, tapply, unique,
+    unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: 'S4Vectors'
+
+The following object is masked from 'package:utils':
+
+    findMatches
+
+The following objects are masked from 'package:base':
+
+    I, expand.grid, unname
+
+Loading required package: IRanges
+Loading required package: Seqinfo
+Loading required package: Biobase
+Welcome to Bioconductor
+
+    Vignettes contain introductory material; view with
+    'browseVignettes()'. To cite Bioconductor, see
+    'citation("Biobase")', and for packages 'citation("pkgname")'.
+
+
+Attaching package: 'Biobase'
+
+The following object is masked from 'package:MatrixGenerics':
+
+    rowMedians
+
+The following objects are masked from 'package:matrixStats':
+
+    anyMissing, rowMedians
+
+> 
+> test_check("Clustrr")
+Scaling expression matrix (Z-scoring rows)...
+Running kmeans on 5 genes...
+Clustering complete.
+Scaling expression matrix (Z-scoring rows)...
+Running kmeans on 5 genes...
+Clustering complete.
+Scaling expression matrix (Z-scoring rows)...
+Running dbscan on 50 genes...
+Clustering complete.
+Input detected: Flat files.
+Input detected: Flat files.
+Input detected: Flat files.
+Input detected: Flat files.
+Sample order mismatch detected. Reordering expression matrix columns to match annotation rows.
+Running enrichment on 2 clusters against 2 pathways...
+Enrichment complete. 1 significant associations found.
+Loaded 2 gene sets from file792a1adb1c64.gmt
+Running enrichment on 2 clusters against 1 pathways...
+Enrichment complete. 1 significant associations found.
+Running GSEA ranked by logFC...
+ [1] "%in%"            "DataFrame"       "DataFrameFactor" "Factor"         
+ [5] "FactorToClass"   "Filter"          "FilterMatrix"    "FilterRules"    
+ [9] "Hits"            "HitsList"       
+[1] TRUE
+[1] "package:S4Vectors"
+Calculating PCA...
+
+Attaching package: 'readr'
+
+The following objects are masked from 'package:testthat':
+
+    edition_get, local_edition
+
+Running normalisation: Method = CPM on 2 samples
+Running normalisation: Method = Quantile on 2 samples
+Quantile selected: Applying Log2(x + 0) BEFORE normalisation...
+Reversing Log2 transformation (returning linear scale)...
+Running normalisation: Method = None on 1 samples
+Applying Log2 transformation (pseudocount = 1)...
+Running normalisation: Method = CPM on 10 samples
+Applying Log2 transformation (pseudocount = 1)...
+Running normalisation: Method = CPM on 2 samples
+Applying Log2 transformation (pseudocount = 1)...
+Running normalisation: Method = CPM on 2 samples
+Applying Log2 transformation (pseudocount = 1)...
+Running normalisation: Method = TMM on 2 samples
+Applying Log2 transformation (pseudocount = 1)...
+Calculating PCA...
+Comparing A (n=5) vs B (n=5)...
+[ FAIL 0 | WARN 0 | SKIP 1 | PASS 74 ]
+
+══ Skipped tests (1) ═══════════════════════════════════════════════════════════
+• On CRAN (1): 'test-data_handling.R:82:3'
+
+[ FAIL 0 | WARN 0 | SKIP 1 | PASS 74 ]
+> 
+> proc.time()
+   user  system elapsed 
+  4.597   0.224   5.007 
